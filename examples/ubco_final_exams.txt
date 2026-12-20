@@ -1,0 +1,35 @@
+UBC Okanagan final exams
+Source columns: Campus, Academic Period, Section, Exam Date, Exam Start Time, Location, Delivery Mode, Alpha Split, Exam Note
+Timezone: America/Vancouver. December is Pacific Standard Time, offset -08:00.
+Alpha Split and Exam Note were blank.
+
+Campus: Okanagan
+Academic Period: 2026-27 Winter Term 1 (UBC-O)
+Section: DATA_O 405-001 - Stochastic Modelling and Simulation
+Exam Date: 12/15/2026
+Exam Start Time: 19:00:00
+Confirmed start: 2026-12-15T19:00:00-08:00
+Location: UBCO | Arts Building (ART) | Floor: 3 | Room: 366
+Delivery Mode: In Person Learning
+Alpha Split: —
+Exam Note: —
+
+Campus: Okanagan
+Academic Period: 2026-27 Winter Term 1 (UBC-O)
+Section: GISC_O 380-001 - Fundamentals of Geographic Information Science I
+Exam Date: 12/18/2026
+Exam Start Time: 19:00:00
+Confirmed start: 2026-12-18T19:00:00-08:00
+Location: UBCO | Arts Building (ART) | Floor: 3 | Room: 366
+Delivery Mode: In Person Learning
+Alpha Split: —
+Exam Note: —
+
+Example
+The planner takes one exam at a time. Replace the three concept lines with your own names, difficulties (easy or hard), and mastery observations. A blank observation means mastery is unobserved. This dry run uses the open fixture calendar and does not change Google Calendar.
+
+From the repository root:
+
+.\.venv\Scripts\python.exe -m study_planner plan --calendar-fixture fixtures/open_day.json --timezone America/Vancouver --now 2026-12-11T09:00:00-08:00 --study-hours 09:00-22:00 --exam-name "DATA_O 405 Stochastic Modelling and Simulation" --exam-start 2026-12-15T19:00:00-08:00 --concept "Markov chains|hard|" --concept "Simulation|hard|" --concept "Estimation|easy|" --stress low
+
+.\.venv\Scripts\python.exe -m study_planner plan --calendar-fixture fixtures/open_day.json --timezone America/Vancouver --now 2026-12-11T09:00:00-08:00 --study-hours 09:00-22:00 --exam-name "GISC_O 380 Fundamentals of Geographic Information Science I" --exam-start 2026-12-18T19:00:00-08:00 --concept "Spatial data|easy|" --concept "Map projections|hard|" --concept "Analysis|easy|" --stress low

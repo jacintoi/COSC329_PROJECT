@@ -1,0 +1,62 @@
+{
+  "courses": [
+    {"id": 101, "name": "COSC 329"}
+  ],
+  "assignments": [
+    {
+      "id": 4,
+      "course_id": 101,
+      "name": "Bayesian Networks Midterm",
+      "due_at": "2026-12-05T23:59:00-07:00",
+      "lock_at": "2026-12-06T00:00:00-07:00",
+      "unlock_at": "2026-12-05T15:00:00-07:00",
+      "submission_types": ["online_quiz"],
+      "quiz_id": 620,
+      "html_url": "https://canvas.example.edu/courses/101/assignments/4",
+      "published": true
+    },
+    {
+      "id": 8,
+      "course_id": 101,
+      "name": "Homework 5",
+      "due_at": "2026-12-03T23:59:00-07:00",
+      "unlock_at": null,
+      "lock_at": null,
+      "submission_types": ["online_upload"],
+      "html_url": "https://canvas.example.edu/courses/101/assignments/8",
+      "published": true
+    },
+    {
+      "id": 15,
+      "course_id": 101,
+      "name": "Final Exam",
+      "due_at": "2026-12-12T23:59:00-07:00",
+      "unlock_at": null,
+      "lock_at": null,
+      "submission_types": ["online_text_entry"],
+      "html_url": "https://canvas.example.edu/courses/101/assignments/15",
+      "published": true
+    }
+  ],
+  "quizzes": [
+    {
+      "id": 620,
+      "title": "Bayesian Networks Midterm",
+      "due_at": "2026-12-05T23:59:00-07:00",
+      "lock_at": "2026-12-06T00:00:00-07:00",
+      "unlock_at": "2026-12-05T15:00:00-07:00",
+      "quiz_type": "assignment",
+      "html_url": "https://canvas.example.edu/courses/101/quizzes/620",
+      "published": true,
+      "assignment_id": 4
+    },
+    {
+      "id": 9,
+      "title": "Old quiz",
+      "due_at": "2026-11-01T23:59:00-07:00",
+      "unlock_at": "2026-10-28T00:00:00-07:00",
+      "quiz_type": "assignment",
+      "published": true
+    }
+  ]
+}

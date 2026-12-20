@@ -1,0 +1,22 @@
+{
+  "events": [
+    {
+      "id": "user-class",
+      "summary": "Morning class",
+      "start": {"dateTime": "2026-12-01T09:00:00-07:00"},
+      "end": {"dateTime": "2026-12-01T12:00:00-07:00"}
+    },
+    {
+      "id": "user-work",
+      "summary": "Work block",
+      "start": {"dateTime": "2026-12-01T13:00:00-07:00"},
+      "end": {"dateTime": "2026-12-01T18:00:00-07:00"}
+    },
+    {
+      "id": "user-dinner",
+      "summary": "Dinner",
+      "start": {"dateTime": "2026-12-01T19:00:00-07:00"},
+      "end": {"dateTime": "2026-12-01T21:00:00-07:00"}
+    }
+  ]
+}

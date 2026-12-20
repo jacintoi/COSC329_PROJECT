@@ -1,0 +1,16 @@
+.venv
+web/node_modules
+.git
+data
+**/__pycache__
+**/.pytest_cache
+**/*.pyc
+.env
+.env.*
+!.env.example
+credentials.json
+client_secret*.json
+token.json
+google_token.json
+**/*client_secret*
+**/*credentials*.json

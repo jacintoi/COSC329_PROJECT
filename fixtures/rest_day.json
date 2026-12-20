@@ -1,0 +1,53 @@
+{
+  "events": [
+    {
+      "id": "user-club",
+      "summary": "Club meeting",
+      "start": {"dateTime": "2026-12-01T15:00:00-07:00"},
+      "end": {"dateTime": "2026-12-01T16:00:00-07:00"}
+    },
+    {
+      "id": "app-this-exam",
+      "summary": "Study (intensive): Decision theory final",
+      "description": "Previous app plan",
+      "start": {"dateTime": "2026-12-01T09:00:00-07:00"},
+      "end": {"dateTime": "2026-12-01T14:00:00-07:00"},
+      "extendedProperties": {
+        "private": {
+          "studyPlannerApp": "cosc329-study-planner",
+          "studyPlannerExam": "decision-theory-final",
+          "studyPlannerLocalDate": "2026-12-01",
+          "studyPlannerAction": "intensive"
+        }
+      }
+    },
+    {
+      "id": "app-other-exam",
+      "summary": "Study (light): Other course",
+      "start": {"dateTime": "2026-12-01T18:00:00-07:00"},
+      "end": {"dateTime": "2026-12-01T19:00:00-07:00"},
+      "extendedProperties": {
+        "private": {
+          "studyPlannerApp": "cosc329-study-planner",
+          "studyPlannerExam": "other-course",
+          "studyPlannerLocalDate": "2026-12-01",
+          "studyPlannerAction": "light"
+        }
+      }
+    },
+    {
+      "id": "app-next-day",
+      "summary": "Study (light): Decision theory final",
+      "start": {"dateTime": "2026-12-02T09:00:00-07:00"},
+      "end": {"dateTime": "2026-12-02T10:00:00-07:00"},
+      "extendedProperties": {
+        "private": {
+          "studyPlannerApp": "cosc329-study-planner",
+          "studyPlannerExam": "decision-theory-final",
+          "studyPlannerLocalDate": "2026-12-02",
+          "studyPlannerAction": "light"
+        }
+      }
+    }
+  ]
+}
