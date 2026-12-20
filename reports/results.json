@@ -1,0 +1,696 @@
+{
+  "seed": 329,
+  "mathematics": {
+    "cpd_normalization": [
+      {
+        "variable": "Difficulty1",
+        "columns": 1,
+        "max_abs_column_sum_error": 0.0,
+        "status": "pass"
+      },
+      {
+        "variable": "Difficulty2",
+        "columns": 1,
+        "max_abs_column_sum_error": 0.0,
+        "status": "pass"
+      },
+      {
+        "variable": "Difficulty3",
+        "columns": 1,
+        "max_abs_column_sum_error": 0.0,
+        "status": "pass"
+      },
+      {
+        "variable": "DaysToExam",
+        "columns": 1,
+        "max_abs_column_sum_error": 0.0,
+        "status": "pass"
+      },
+      {
+        "variable": "CurrentStress",
+        "columns": 1,
+        "max_abs_column_sum_error": 0.0,
+        "status": "pass"
+      },
+      {
+        "variable": "Action",
+        "columns": 1,
+        "max_abs_column_sum_error": 0.0,
+        "status": "pass"
+      },
+      {
+        "variable": "Mastery1",
+        "columns": 2,
+        "max_abs_column_sum_error": 0.0,
+        "status": "pass"
+      },
+      {
+        "variable": "Mastery2",
+        "columns": 2,
+        "max_abs_column_sum_error": 0.0,
+        "status": "pass"
+      },
+      {
+        "variable": "Mastery3",
+        "columns": 2,
+        "max_abs_column_sum_error": 0.0,
+        "status": "pass"
+      },
+      {
+        "variable": "Outcome",
+        "columns": 96,
+        "max_abs_column_sum_error": 2.220446049250313e-16,
+        "status": "pass"
+      }
+    ],
+    "max_cpd_column_sum_error": 2.220446049250313e-16,
+    "joint_rows_checked": 96,
+    "max_joint_sum_error": 1.1102230246251565e-16,
+    "max_independence_product_error": 0.0,
+    "max_inference_vs_joint_error": 1.1102230246251565e-16,
+    "inference_mae": 6.342582709040201e-18,
+    "inference_rmse": 2.3761596044604436e-17,
+    "eu_mae": 1.7023419710919068e-15,
+    "eu_rmse": 4.945168153041043e-15,
+    "eu_max_abs_error": 2.1316282072803006e-14,
+    "reference_intensive_near_low": {
+      "assignment": {
+        "Mastery1": "low",
+        "Mastery2": "low",
+        "Mastery3": "low",
+        "DaysToExam": "near",
+        "CurrentStress": "low",
+        "Action": "intensive"
+      },
+      "n_low": 3,
+      "joint": {
+        "success_low_stress": 0.15199999999999997,
+        "success_high_stress": 0.6080000000000001,
+        "fail_low_stress": 0.04799999999999999,
+        "fail_high_stress": 0.192
+      },
+      "manual_eu": 44.0,
+      "program_eu": 44.0,
+      "p_success": 0.76,
+      "p_high_stress": 0.8
+    },
+    "prior_mastery1_high": {
+      "manual": 0.525,
+      "inferred": 0.525,
+      "error": 0.0
+    },
+    "posterior_mastery1_high_given_easy": {
+      "manual": 0.8,
+      "inferred": 0.8,
+      "error": 0.0
+    },
+    "posterior_mastery1_high_given_hard": {
+      "manual": 0.25,
+      "inferred": 0.25,
+      "error": 0.0
+    },
+    "bayes_difficulty_easy_given_mastery_high": {
+      "manual": 0.7619047619047619,
+      "inferred": 0.7619047619047619,
+      "error": 0.0
+    },
+    "variable_elimination_vs_belief_propagation": {
+      "ve": {
+        "success_low_stress": 0.15199999999999997,
+        "success_high_stress": 0.6080000000000001,
+        "fail_low_stress": 0.04799999999999999,
+        "fail_high_stress": 0.192
+      },
+      "bp": {
+        "success_low_stress": 0.15199999999999997,
+        "success_high_stress": 0.6080000000000001,
+        "fail_low_stress": 0.04799999999999998,
+        "fail_high_stress": 0.192
+      },
+      "max_abs_error": 6.938893903907228e-18,
+      "status": "pass"
+    },
+    "invalid_distribution": {
+      "raised": true,
+      "message": "column sum 1.4000; Sum or integral of conditional probabilities for node Probe is not equal to 1.",
+      "model_check": false
+    },
+    "utilities": {
+      "success_low_stress": 100.0,
+      "success_high_stress": 60.0,
+      "fail_low_stress": 0.0,
+      "fail_high_stress": -40.0
+    }
+  },
+  "scenarios": [
+    {
+      "name": "Normal operating conditions",
+      "input": {
+        "difficulties": [
+          "hard",
+          "hard",
+          "hard"
+        ],
+        "masteries": [
+          "low",
+          "low",
+          "low"
+        ],
+        "days": "near",
+        "stress": "low"
+      },
+      "expected": {
+        "p_success_intensive": 0.76,
+        "winner": "intensive",
+        "eu_intensive": 44.0
+      },
+      "actual": {
+        "p_success_intensive": 0.76,
+        "winner": "intensive",
+        "eu_intensive": 44.0,
+        "eu_light": 11.6,
+        "eu_rest": -0.8000000000000065
+      },
+      "numerical_error": 0.0,
+      "status": "pass",
+      "notes": "Matches the README worked example: P(success)=0.76 and EU=44."
+    },
+    {
+      "name": "Missing observations",
+      "input": {
+        "difficulties": [
+          "hard",
+          "easy",
+          "easy"
+        ],
+        "masteries": [
+          null,
+          null,
+          null
+        ],
+        "days": "later",
+        "stress": "low"
+      },
+      "expected": {
+        "mastery1_high": 0.25,
+        "mastery2_high": 0.8,
+        "mastery3_high": 0.8
+      },
+      "actual": {
+        "mastery1_high": 0.25,
+        "mastery2_high": 0.8,
+        "mastery3_high": 0.8,
+        "winner": "light"
+      },
+      "numerical_error": 0.0,
+      "status": "pass",
+      "notes": "Unobserved mastery is inferred from difficulty."
+    },
+    {
+      "name": "Conflicting evidence",
+      "input": {
+        "observed_mastery": [
+          "high",
+          "high",
+          "high"
+        ],
+        "difficulty_pair": [
+          "all hard",
+          "all easy"
+        ]
+      },
+      "expected": {
+        "outcome_independent_of_difficulty": true,
+        "eu_difference": 0.0
+      },
+      "actual": {
+        "eu_intensive_hard": 72.8,
+        "eu_intensive_easy": 72.8,
+        "winner_hard": "rest",
+        "winner_easy": "rest"
+      },
+      "numerical_error": 0.0,
+      "status": "pass",
+      "notes": "Observed mastery screens outcome off from difficulty."
+    },
+    {
+      "name": "Extreme probability values",
+      "input": {
+        "difficulties": [
+          "hard",
+          "hard",
+          "hard"
+        ],
+        "masteries": [
+          "low",
+          "low",
+          "low"
+        ],
+        "days": "near",
+        "stress": "high"
+      },
+      "expected": {
+        "p_success_rest": 0.08,
+        "p_high_stress_intensive": 0.96
+      },
+      "actual": {
+        "p_success_rest": 0.08,
+        "p_high_stress_intensive": 0.96,
+        "eu_rest": -14.400000000000004,
+        "winner": "intensive"
+      },
+      "numerical_error": 0.0,
+      "status": "pass",
+      "notes": "Lowest tabulated success and highest tabulated post-action stress."
+    },
+    {
+      "name": "Invalid probability distributions / invalid states",
+      "input": {
+        "difficulty": "medium"
+      },
+      "expected": {
+        "rejected": true
+      },
+      "actual": {
+        "rejected": true,
+        "message": "Difficulty must be easy or hard."
+      },
+      "numerical_error": 0.0,
+      "status": "pass",
+      "notes": "The planner rejects states outside the declared domains. CPT construction also rejects a non-normalized probe in the mathematics section."
+    },
+    {
+      "name": "Changes in prior probabilities",
+      "input": {
+        "query": "Mastery1",
+        "sequence": "unconditional prior, then easy difficulty"
+      },
+      "expected": {
+        "unconditional_high": 0.525,
+        "posterior_high_given_easy": 0.8
+      },
+      "actual": {
+        "unconditional_high": 0.525,
+        "posterior_high_given_easy": 0.8
+      },
+      "numerical_error": 0.0,
+      "status": "pass",
+      "notes": "Root difficulty starts uniform. Observing easy difficulty replaces that prior for the mastery query."
+    },
+    {
+      "name": "Changes in conditional probabilities",
+      "input": {
+        "balanced_vs_exam_focus": "near exam, one low mastery",
+        "stress_sensitive": "later exam, high current stress"
+      },
+      "expected": {
+        "exam_focus_raises_intensive_success": true,
+        "stress_sensitive_raises_intensive_stress": true
+      },
+      "actual": {
+        "balanced_p_success_intensive": 0.88,
+        "exam_focus_p_success_intensive": 0.96,
+        "balanced_winner": "light",
+        "exam_focus_winner": "intensive",
+        "balanced_p_high_stress_intensive": 0.92,
+        "stress_sensitive_p_high_stress_intensive": 0.99
+      },
+      "numerical_error": 0.07999999999999996,
+      "status": "pass",
+      "notes": "Exam Focus and Stress-Sensitive change authored CPT entries, not the graph."
+    },
+    {
+      "name": "Multiple simultaneous observations",
+      "input": {
+        "difficulties": [
+          "easy",
+          "hard",
+          "easy"
+        ],
+        "masteries": [
+          "high",
+          "low",
+          null
+        ],
+        "days": "near",
+        "stress": "high"
+      },
+      "expected": {
+        "mastery1": 1.0,
+        "mastery2": 0.0,
+        "mastery3_high": 0.8
+      },
+      "actual": {
+        "mastery1_high": 1.0,
+        "mastery2_high": 0.0,
+        "mastery3_high": 0.8,
+        "winner": "intensive",
+        "eu": {
+          "intensive": 42.080000000000005,
+          "light": 40.72,
+          "rest": 26.720000000000006
+        }
+      },
+      "numerical_error": 0.0,
+      "status": "pass",
+      "notes": "Observed masteries stay fixed. The unobserved third mastery is inferred from easy difficulty."
+    },
+    {
+      "name": "Sensitivity to uncertain evidence",
+      "input": {
+        "same_hard_difficulties": true,
+        "mastery": [
+          "observed low",
+          "unobserved"
+        ]
+      },
+      "expected": {
+        "unobserved_raises_p_high_mastery": true
+      },
+      "actual": {
+        "observed_mastery1_high": 0.0,
+        "unobserved_mastery1_high": 0.25,
+        "observed_eu_intensive": 41.2,
+        "unobserved_eu_intensive": 49.45625,
+        "observed_winner": "intensive",
+        "unobserved_winner": "intensive"
+      },
+      "numerical_error": 0.25,
+      "status": "pass",
+      "notes": "Removing observed low mastery lets the hard-difficulty CPT put P(high)=0.25 instead of 0."
+    }
+  ],
+  "simulations": {
+    "seed": 329,
+    "theoretical_mastery1_high": 0.525,
+    "theoretical_success_intensive": 0.76,
+    "sample_experiments": [
+      {
+        "n": 100,
+        "seed_stream": 329,
+        "p_mastery1_high": 0.54,
+        "p_success_intensive_nlow3_near_low": 0.74,
+        "p_high_stress_intensive_nlow3_near_low": 0.86,
+        "mastery_abs_error": 0.015000000000000013,
+        "success_abs_error": 0.020000000000000018,
+        "mastery_ci95": [
+          0.442122576658353,
+          0.6378774233416471
+        ],
+        "success_ci95": [
+          0.6562917065040745,
+          0.8237082934959254
+        ],
+        "elapsed_seconds": 0.0003888999344781041,
+        "peak_traced_bytes": 176,
+        "process_working_set_bytes": 233713664,
+        "samples_per_second": 257135.55373620207
+      },
+      {
+        "n": 1000,
+        "seed_stream": 329,
+        "p_mastery1_high": 0.534,
+        "p_success_intensive_nlow3_near_low": 0.773,
+        "p_high_stress_intensive_nlow3_near_low": 0.794,
+        "mastery_abs_error": 0.009000000000000008,
+        "success_abs_error": 0.013000000000000012,
+        "mastery_ci95": [
+          0.5030484410731867,
+          0.5649515589268134
+        ],
+        "success_ci95": [
+          0.7465291133507017,
+          0.7994708866492983
+        ],
+        "elapsed_seconds": 0.004595400067046285,
+        "peak_traced_bytes": 304,
+        "process_working_set_bytes": 233713664,
+        "samples_per_second": 217608.91008620165
+      },
+      {
+        "n": 10000,
+        "seed_stream": 329,
+        "p_mastery1_high": 0.5316,
+        "p_success_intensive_nlow3_near_low": 0.757,
+        "p_high_stress_intensive_nlow3_near_low": 0.8044,
+        "mastery_abs_error": 0.006599999999999939,
+        "success_abs_error": 0.0030000000000000027,
+        "mastery_ci95": [
+          0.5218122576658353,
+          0.5413877423341646
+        ],
+        "success_ci95": [
+          0.7486291706504075,
+          0.7653708293495926
+        ],
+        "elapsed_seconds": 0.04779629991389811,
+        "peak_traced_bytes": 304,
+        "process_working_set_bytes": 233713664,
+        "samples_per_second": 209221.21624507214
+      },
+      {
+        "n": 100000,
+        "seed_stream": 329,
+        "p_mastery1_high": 0.5259,
+        "p_success_intensive_nlow3_near_low": 0.75932,
+        "p_high_stress_intensive_nlow3_near_low": 0.80038,
+        "mastery_abs_error": 0.0009000000000000119,
+        "success_abs_error": 0.0006800000000000139,
+        "mastery_ci95": [
+          0.5228048441073186,
+          0.5289951558926814
+        ],
+        "success_ci95": [
+          0.7566729113350702,
+          0.7619670886649298
+        ],
+        "elapsed_seconds": 0.4883941999869421,
+        "peak_traced_bytes": 304,
+        "process_working_set_bytes": 233717760,
+        "samples_per_second": 204752.63629804293
+      }
+    ],
+    "calibration_bins": [
+      {
+        "n_low": 0,
+        "action": "intensive",
+        "theoretical_p_success": 0.96,
+        "simulated_p_success": 0.958,
+        "n": 2000,
+        "abs_error": 0.0020000000000000018
+      },
+      {
+        "n_low": 0,
+        "action": "light",
+        "theoretical_p_success": 0.95,
+        "simulated_p_success": 0.948,
+        "n": 2000,
+        "abs_error": 0.0020000000000000018
+      },
+      {
+        "n_low": 0,
+        "action": "rest",
+        "theoretical_p_success": 0.9,
+        "simulated_p_success": 0.896,
+        "n": 2000,
+        "abs_error": 0.0040000000000000036
+      },
+      {
+        "n_low": 1,
+        "action": "intensive",
+        "theoretical_p_success": 0.9,
+        "simulated_p_success": 0.895,
+        "n": 2000,
+        "abs_error": 0.0050000000000000044
+      },
+      {
+        "n_low": 1,
+        "action": "light",
+        "theoretical_p_success": 0.84,
+        "simulated_p_success": 0.839,
+        "n": 2000,
+        "abs_error": 0.0010000000000000009
+      },
+      {
+        "n_low": 1,
+        "action": "rest",
+        "theoretical_p_success": 0.68,
+        "simulated_p_success": 0.6805,
+        "n": 2000,
+        "abs_error": 0.0004999999999999449
+      },
+      {
+        "n_low": 2,
+        "action": "intensive",
+        "theoretical_p_success": 0.78,
+        "simulated_p_success": 0.799,
+        "n": 2000,
+        "abs_error": 0.019000000000000017
+      },
+      {
+        "n_low": 2,
+        "action": "light",
+        "theoretical_p_success": 0.56,
+        "simulated_p_success": 0.5555,
+        "n": 2000,
+        "abs_error": 0.0045000000000000595
+      },
+      {
+        "n_low": 2,
+        "action": "rest",
+        "theoretical_p_success": 0.42,
+        "simulated_p_success": 0.432,
+        "n": 2000,
+        "abs_error": 0.01200000000000001
+      },
+      {
+        "n_low": 3,
+        "action": "intensive",
+        "theoretical_p_success": 0.7,
+        "simulated_p_success": 0.7015,
+        "n": 2000,
+        "abs_error": 0.0015000000000000568
+      },
+      {
+        "n_low": 3,
+        "action": "light",
+        "theoretical_p_success": 0.34,
+        "simulated_p_success": 0.3445,
+        "n": 2000,
+        "abs_error": 0.0044999999999999485
+      },
+      {
+        "n_low": 3,
+        "action": "rest",
+        "theoretical_p_success": 0.2,
+        "simulated_p_success": 0.1985,
+        "n": 2000,
+        "abs_error": 0.0015000000000000013
+      }
+    ],
+    "exact_evaluate_seconds": 0.0008577000116929412,
+    "convergence": {
+      "mastery_high": [
+        0.54,
+        0.534,
+        0.5316,
+        0.5259
+      ],
+      "success_intensive": [
+        0.74,
+        0.773,
+        0.757,
+        0.75932
+      ]
+    }
+  },
+  "sensitivity": [
+    {
+      "label": "flip mastery1 to high",
+      "eu_intensive": 49.60000000000001,
+      "delta_eu_intensive": 5.6000000000000085,
+      "p_success_intensive": 0.8,
+      "winner": "intensive"
+    },
+    {
+      "label": "flip all mastery to high",
+      "eu_intensive": 65.8,
+      "delta_eu_intensive": 21.799999999999997,
+      "p_success_intensive": 0.93,
+      "winner": "rest"
+    },
+    {
+      "label": "move exam later",
+      "eu_intensive": 41.2,
+      "delta_eu_intensive": -2.799999999999997,
+      "p_success_intensive": 0.7,
+      "winner": "intensive"
+    },
+    {
+      "label": "raise current stress",
+      "eu_intensive": 27.60000000000001,
+      "delta_eu_intensive": -16.39999999999999,
+      "p_success_intensive": 0.66,
+      "winner": "intensive"
+    },
+    {
+      "label": "make concepts easy, mastery unobserved",
+      "eu_intensive": 61.536,
+      "delta_eu_intensive": 17.536,
+      "p_success_intensive": 0.89696,
+      "winner": "light"
+    }
+  ],
+  "coverage": {
+    "total_percent": 85.85,
+    "modules": {
+      "bayes.py": 96.79,
+      "config.py": 100.0,
+      "decision.py": 95.83,
+      "planner.py": 98.39
+    }
+  },
+  "figures": [
+    "network_graph.png",
+    "prior_vs_posterior.png",
+    "cpt_heatmaps.png",
+    "theoretical_vs_simulated.png",
+    "convergence.png",
+    "sensitivity.png",
+    "execution_time.png",
+    "calibration.png",
+    "coverage.png"
+  ],
+  "models": {
+    "balanced": {
+      "success_near_low_intensive": [
+        0.93,
+        0.88,
+        0.8,
+        0.76
+      ],
+      "stress_later_high_intensive": [
+        0.8,
+        0.84,
+        0.88,
+        0.92
+      ]
+    },
+    "exam_focus": {
+      "success_near_low_intensive": [
+        0.93,
+        0.96,
+        0.88,
+        0.84
+      ],
+      "stress_later_high_intensive": [
+        0.8,
+        0.84,
+        0.88,
+        0.92
+      ]
+    },
+    "stress_sensitive": {
+      "success_near_low_intensive": [
+        0.93,
+        0.88,
+        0.8,
+        0.76
+      ],
+      "stress_later_high_intensive": [
+        0.92,
+        0.96,
+        0.99,
+        0.99
+      ]
+    }
+  },
+  "constants": {
+    "utility_success": 100,
+    "utility_stress_penalty": 40,
+    "p_mastery_high": {
+      "easy": 0.8,
+      "hard": 0.25
+    }
+  }
+}
